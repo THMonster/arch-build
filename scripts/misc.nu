@@ -39,7 +39,7 @@ def check_version [pkgname: string, plist: table<name: string, version: string>,
     }
 	print ('new version: ' + $final_ver)
 
-    let old_ver =  $plist | where name == $pkgname | get -o 0.version
+    let old_ver =  $plist | where name == $pkgname | get -o 0.version | default 'a'
 	print ('old version: ' + $old_ver)
     
     let cmp = vercmp $final_ver $old_ver | into int
