@@ -9,6 +9,8 @@ def main [] {
 	sudo -u packer git config --global user.email "a@a.com"
 	sudo -u packer git config --global user.name "aaa"
 
+    paru -S meson --noconfirm
+
     let resp = try {
         let resp = curl 'https://api.github.com/repos/THMonster/arch-build/releases/tags/x86_64' -s | from json
         $resp | get assets | where name =~ '.+\.pkg\.tar\.zst$' | select name id created_at
