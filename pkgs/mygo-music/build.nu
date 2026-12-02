@@ -6,8 +6,8 @@ source '../../scripts/misc.nu'
 const BASEDIR = path self | path dirname
 cd $BASEDIR
 
-let PKGNAME = 'parui'
-let OWN_PKGS = [ 'parui' ]
+let PKGNAME = 'mygo-music'
+let OWN_PKGS = [ 'mygo-music' ]
 
 def main [plist: string, print_pkgs: bool] {
 	if $print_pkgs == true {
