@@ -18,10 +18,25 @@ def main [plist: string, print_pkgs: bool] {
 	# download_pkgbuild $PKGNAME
 
 	let has_update = check_version $PKGNAME $plist true
-	# let has_update = check_verion_git 'https://github.com/THMonster/Revda' 'dev' $PKGNAME $plist
 	if $has_update {
 		# makepkg -sf --noconfirm --skippgpcheck --skipchecksums
 		paru -B --skipreview --noconfirm .
 	}
+
+    # glob '/**/paru/**/*.pkg.tar.zst' | print
+    # let _ = $OWN_PKGS | each { |p|
+    #     let re1 = '.+/' + $p + r#'-[^-]+-[0-9]+-(any|x86_64).pkg.tar.zst'#
+    #     glob '/**/paru/**/*.pkg.tar.zst' | where $it =~ $re1 | each { |f|
+    #         'package file: ' + $f | print
+    #         try { cp $f ./ }
+    #     }
+    # }
+
+    # github release will replace ':' to '.' in the filename
+    try {
+        for p in (ls *.pkg.tar.zst | get name) {
+            mv $p ($p | str replace ':' '.')
+        }
+    }
 }
 

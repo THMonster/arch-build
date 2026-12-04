@@ -2,7 +2,8 @@
 
 pkgname=revda-dev-git
 pkgver=5.7.0.r9.g02fdfef
-pkgrel=3
+pkgrel=1
+epoch=2
 pkgdesc='Cute and useful Live Stream Player with danmaku support.'
 arch=('x86_64')
 url="https://github.com/THMonster/Revda"
