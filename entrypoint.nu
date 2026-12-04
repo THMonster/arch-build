@@ -17,7 +17,6 @@ def main [] {
     } catch {
         []
     } 
-    let plist = $resp | get name | to json 
 
     try { wget 'https://github.com/THMonster/arch-build/releases/download/x86_64/THMonster.db' -O 'THMonster.db.tar.gz' }
 
@@ -28,8 +27,14 @@ def main [] {
     } catch {
         []
     }
+
+    if ($resp | is-empty) and not ($plist | is-empty) {
+        error make {msg: "github api error!"}
+    }
+
     print $plist
     let plist = $plist | to json
+
 
 	open /etc/makepkg.conf | str replace -m -r '(^OPTIONS=\([^)]*)debug([^)]*\))' '${1}!debug$2' | save -f /tmp/makepkg.conf
     mv /tmp/makepkg.conf /etc/makepkg.conf
