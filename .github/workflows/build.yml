@@ -3,7 +3,7 @@ name: BUILD
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0,7,13 * * *'
+    - cron: '22 0,7,13 * * *'
   push:
     branches:
       - 'dev'
