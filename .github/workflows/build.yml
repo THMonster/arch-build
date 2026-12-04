@@ -17,7 +17,7 @@ jobs:
       uses: actions/checkout@v4
     - uses: ./
     - run: |
-        wget https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-unknown-linux-musl.tar.gz
+        wget -q https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-unknown-linux-musl.tar.gz
         tar xvf nu-0.117.0-x86_64-unknown-linux-musl.tar.gz
         mv ./nu*/nu ./
         ./nu delete-old-packages.nu ${{ secrets.GITHUB_TOKEN }}
