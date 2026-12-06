@@ -6,8 +6,8 @@ source '../../scripts/misc.nu'
 const BASEDIR = path self | path dirname
 cd $BASEDIR
 
-let PKGNAME = 'shelly'
-let OWN_PKGS = [ 'shelly' ]
+let PKGNAME = 'shelly-git'
+let OWN_PKGS = [ 'shelly-git' ]
 
 def main [plist: string, print_pkgs: bool] {
 	if $print_pkgs == true {
@@ -17,7 +17,7 @@ def main [plist: string, print_pkgs: bool] {
 
 	download_pkgbuild $PKGNAME
 
-	let has_update = check_version $PKGNAME $plist false
+	let has_update = check_version $PKGNAME $plist true
 	if $has_update {
 		# makepkg -sf --noconfirm --skippgpcheck --skipchecksums
 		paru -B --skipreview --noconfirm .
