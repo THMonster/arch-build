@@ -21,7 +21,7 @@ def main [plist: string, print_pkgs: bool] {
 	let has_update = check_version $PKGNAME $plist false
 	if $has_update {
 		# makepkg -sf --noconfirm --skippgpcheck --skipchecksums
-		paru -B --skipreview --noconfirm .
+		paru -B --skipreview --noconfirm --nocheck .
 	}
 
     # glob '/**/paru/**/*.pkg.tar.zst' | print
