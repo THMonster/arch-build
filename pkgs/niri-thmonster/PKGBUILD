@@ -2,8 +2,8 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=niri-thmonster
-pkgver=26.04
-pkgrel=22
+pkgver=26.12
+pkgrel=1
 pkgdesc="A scrollable-tiling Wayland compositor"
 arch=(x86_64)
 url="https://github.com/YaLTeR/niri"
@@ -12,6 +12,7 @@ depends=(
 	cairo
 	glib2
 	glibc
+	hicolor-icon-theme
 	libdisplay-info
 	libgcc
 	libinput
@@ -25,9 +26,9 @@ depends=(
 	xdg-desktop-portal-impl
 )
 makedepends=(
-  clang
-  git
-  rust
+	clang
+	git
+	rust
 )
 optdepends=(
 	"alacritty: a suggested GPU-accelerated terminal emulator"
@@ -61,7 +62,7 @@ build() {
 	# generate shell completions
 	for shell in bash fish zsh; do
 		cargo run --frozen --release --bin niri -- \
-			completions "$shell" > "$shell-completions"
+			completions "${shell}" > "${shell}-completions"
 	done
 }
 
@@ -79,6 +80,11 @@ package() {
 	install -vDm 644 resources/niri.desktop -t "$pkgdir/usr/share/wayland-sessions/"
 	install -vDm 644 resources/niri-portals.conf -t "$pkgdir/usr/share/xdg-desktop-portal/"
 	install -vDm 644 resources/default-config.kdl README.md -t "$pkgdir/usr/share/doc/niri/"
+
+	install -Dm 644 "resources/niri.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/niri.png"
+	install -Dm 644 "resources/niri.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/niri.svg"
+	install -Dm 644 resources/rs.bxt.niri.desktop "${pkgdir}/usr/share/applications/rs.bxt.niri.desktop"
+
 	# shell auto-completions
 	install -vDm 644 bash-completions "$pkgdir/usr/share/bash-completion/completions/niri"
 	install -vDm 644 fish-completions "$pkgdir/usr/share/fish/vendor_completions.d/niri.fish"
